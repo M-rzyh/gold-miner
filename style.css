@@ -1,0 +1,155 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #1b1030;
+  color: #fff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 960px;
+  max-width: 96vw;
+  aspect-ratio: 960 / 600;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+  background: #74b9e6;
+}
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 6, 28, 0.72);
+  backdrop-filter: blur(2px);
+  z-index: 5;
+  animation: fade 0.2s ease;
+}
+.overlay.hidden { display: none; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+  background: linear-gradient(180deg, #2a1a4a, #1c1030);
+  border: 3px solid #f4c04a;
+  border-radius: 16px;
+  padding: 28px 36px;
+  text-align: center;
+  min-width: 340px;
+  max-width: 86%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.panel.wide { min-width: 560px; }
+
+h1 {
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: #ffd76b;
+  text-shadow: 0 3px 0 #a8791a, 0 6px 12px rgba(0,0,0,.5);
+  margin-bottom: 6px;
+}
+h2 {
+  font-size: 34px;
+  color: #ffd76b;
+  margin-bottom: 12px;
+}
+.tag { color: #cbb8ee; margin-bottom: 16px; }
+.big { font-size: 22px; margin-bottom: 16px; color: #fff; }
+.hint { color: #cbb8ee; margin-top: 14px; font-size: 15px; }
+
+.keys {
+  text-align: left;
+  display: inline-block;
+  margin: 8px auto 20px;
+  line-height: 2;
+  color: #e8ddff;
+}
+.key {
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 8px;
+  background: #3d2a63;
+  border: 1px solid #6a4fb0;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #ffd76b;
+  text-align: center;
+}
+
+.btn {
+  margin-top: 8px;
+  padding: 12px 22px;
+  font-size: 17px;
+  font-family: inherit;
+  color: #241436;
+  background: linear-gradient(180deg, #ffe08a, #f4b93c);
+  border: none;
+  border-radius: 10px;
+  border-bottom: 4px solid #b8801d;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+/* ---------- Shop ---------- */
+.shop-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #241640;
+  border: 2px solid #4a356f;
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: left;
+}
+.shop-item.owned-max { opacity: 0.55; }
+.shop-item .num {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  background: #f4c04a; color: #241436;
+  border-radius: 8px; font-weight: bold;
+}
+.shop-item .icon { font-size: 26px; width: 34px; text-align: center; }
+.shop-item .info { flex: 1; }
+.shop-item .info .name { font-weight: bold; color: #ffd76b; }
+.shop-item .info .desc { font-size: 13px; color: #cbb8ee; }
+.shop-item .price { font-weight: bold; color: #7fe08a; white-space: nowrap; }
+.shop-item .price.cant { color: #ff8a8a; }
+
+.footer {
+  color: #6d5a9a;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 680px) {
+  .panel.wide { min-width: auto; }
+  h1 { font-size: 38px; }
+}
